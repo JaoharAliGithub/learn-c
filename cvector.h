@@ -29,7 +29,8 @@ void emplace(vector *v, const void *new) {
         v->len += 1;
 
     } else { // double the memory
-        v->data = realloc(v->data, 2 * (v->cap) * (v->elem_size));
+        size_t new_cap = (v->cap == 0) ? 1 : v->cap * 2;
+        v->data = realloc(v->data, new_cap * (v->elem_size));
         void *next = (char *)(v->data) + (v->elem_size) * (v->len);
         v->curr = (char *)memcpy(next, new, v->elem_size) + v->elem_size;
         v->len += 1;
@@ -72,4 +73,12 @@ void remove_index(vector *v, size_t index) {
         remove_back(v);
         return;
     }
+}
+
+void destroy(vector *v) {
+    free(v->data);
+    v->len = 0;
+    v->cap = 0;
+    v->data = NULL;
+    v->curr = NULL;
 }
