@@ -1,0 +1,26 @@
+#include <stdint.h>
+#include <stdio.h>
+static const int IP[64] = {
+    58, 50, 42, 34, 26, 18, 10, 2, 60, 52, 44, 36, 28, 20, 12, 4,
+    62, 54, 46, 38, 30, 22, 14, 6, 64, 56, 48, 40, 32, 24, 16, 8,
+    57, 49, 41, 33, 25, 17, 9,  1, 59, 51, 43, 35, 27, 19, 11, 3,
+    61, 53, 45, 37, 29, 21, 13, 5, 63, 55, 47, 39, 31, 23, 15, 7,
+};
+
+uint64_t permute(uint64_t in, int in_bits, const int *table, int out_bits) {
+    // empty num first
+    uint64_t output = 0;
+    for (int i = 0; i < out_bits; i++) {
+        int j = table[i];
+        uint64_t bit = (in >> (in_bits - j)) & 1; // read bit j
+        output = (output << 1) | bit;
+    }
+    return output;
+}
+
+int main(void) {
+    uint64_t trial = 0x0123456789ABCDEF;
+    uint64_t output = permute(trial, 64, IP, 64);
+    printf("0x%016llX\n", (unsigned long long)output);
+    return 0;
+}
